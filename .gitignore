@@ -49,3 +49,6 @@ app.*.map.json
 
 # NHANES downloads used to train the risk model
 ml/data/
+
+# Supabase keys: local only, never commit
+supabase.json
