@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import 'ar.dart';
 import 'fr.dart';
 import 'patterns.dart';
+import 'zgh.dart';
 
-/// Looks up the French or Arabic version of a piece of English text.
+/// Looks up the French, Arabic or Tamazight version of a piece of English text.
 ///
 /// English is the source: anything without a translation stays in English, so
 /// a missing entry can never break a screen. Short fixed texts are matched
@@ -12,8 +13,13 @@ import 'patterns.dart';
 class L10n {
   L10n._();
 
-  static const supported = ['en', 'fr', 'ar'];
-  static const names = {'en': 'English', 'fr': 'Français', 'ar': 'العربية'};
+  static const supported = ['en', 'fr', 'ar', 'zgh'];
+  static const names = {
+    'en': 'English',
+    'fr': 'Français',
+    'ar': 'العربية',
+    'zgh': 'Tamaziɣt',
+  };
 
   /// The language in use. Set by SettingsProvider; widgets read the language
   /// from [LangScope] so they rebuild when it changes.
@@ -21,11 +27,16 @@ class L10n {
 
   static bool get isArabic => code == 'ar';
 
-  static Locale localeOf(String code) =>
-      Locale(supported.contains(code) ? code : 'en');
+  /// Locale for Flutter's own widgets and for dates. Flutter and intl have no
+  /// Tamazight data, so French is used for those.
+  static String materialCode(String code) => code == 'zgh'
+      ? 'fr'
+      : (supported.contains(code) ? code : 'en');
+
+  static Locale localeOf(String code) => Locale(materialCode(code));
 
   static Map<String, String> _map(String code) =>
-      code == 'fr' ? frStrings : arStrings;
+      code == 'fr' ? frStrings : (code == 'zgh' ? zghStrings : arStrings);
 
   static String tr(String text, [String? lang]) {
     final c = lang ?? code;

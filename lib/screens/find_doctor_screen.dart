@@ -251,6 +251,61 @@ class _DoctorCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.access_time_rounded, size: 18, color: DS.muted),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  doctor.workTime,
+                  style: DS.text(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: DS.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.location_on_outlined, size: 18, color: DS.muted),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  doctor.address,
+                  style: DS.text(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: DS.muted,
+                    height: 1.35,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.phone_outlined, size: 18, color: DS.muted),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  doctor.phone,
+                  style: DS.text(
+                    size: 14,
+                    weight: FontWeight.w600,
+                    color: DS.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
             children: [
               const Icon(Icons.schedule_rounded, size: 18, color: DS.muted),
               const SizedBox(width: 7),

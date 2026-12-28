@@ -159,4 +159,14 @@ void main() {
     expect(r.hdlValue, 0.40);
     expect(r.hdlUnit, LipidUnit.gl);
   });
+
+  test('merge keeps each value from the page where it was found', () {
+    final merged = LabOcrService.merge([
+      LabOcrService.parseText('Glucose (Fasting) 92 mg/dL'),
+      LabOcrService.parseText('Insulin 9.0 uIU/mL'),
+    ]);
+    expect(merged.glucoseValue, 92);
+    expect(merged.glucoseUnit, GlucoseUnit.mgdl);
+    expect(merged.insulinValue, 9.0);
+  });
 }

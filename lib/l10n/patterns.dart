@@ -304,6 +304,8 @@ String _energy(String text, String code) {
 }
 
 String? translateDynamic(String text, String code) {
+  // Only French and Arabic have patterns; Tamazight falls back to English.
+  if (code != 'fr' && code != 'ar') return null;
   for (final r in _rules) {
     final m = r.pattern.firstMatch(text);
     if (m != null) {

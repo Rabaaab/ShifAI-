@@ -39,6 +39,16 @@ void main() {
     }
   });
 
+  test('Tamazight is translated and falls back to English', () {
+    expect(L10n.supported, contains('zgh'));
+    expect(L10n.tr('Home', 'zgh'), 'Asebter agejdan');
+    expect(L10n.tr('A sentence nobody translated yet', 'zgh'),
+        'A sentence nobody translated yet');
+    // No Arabic patterns leak into Tamazight.
+    expect(L10n.tr('Welcome, Amina', 'zgh'), isNot(contains('مرحبا')));
+    expect(L10n.localeOf('zgh'), const Locale('fr'));
+  });
+
   test('two-line titles keep their line break', () {
     expect(L10n.title('Your', 'trends', 'en'), ('Your', 'trends'));
     expect(L10n.title('Your', 'trends', 'fr'), ('Votre', 'évolution'));

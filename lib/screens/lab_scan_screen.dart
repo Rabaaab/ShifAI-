@@ -34,18 +34,32 @@ class _LabScanScreenState extends State<LabScanScreen> {
     super.dispose();
   }
 
+  /// Most pages a report can have in one scan.
+  static const _maxPages = 5;
+
   Future<void> _capture(ImageSource source) async {
     setState(() => _error = null);
-    final picked = await _picker.pickImage(source: source, imageQuality: 90);
-    if (picked == null) return;
+    // From the gallery the user can select several pages of the same report;
+    // the camera takes one photo.
+    final List<XFile> picked;
+    if (source == ImageSource.gallery) {
+      picked = (await _picker.pickMultiImage(
+        imageQuality: 90,
+      )).take(_maxPages).toList();
+    } else {
+      final photo = await _picker.pickImage(source: source, imageQuality: 90);
+      picked = photo == null ? [] : [photo];
+    }
+    if (picked.isEmpty) return;
 
+    final files = [for (final p in picked) File(p.path)];
     setState(() {
-      _image = File(picked.path);
+      _image = files.first;
       _processing = true;
     });
 
     try {
-      final result = await _ocr.extractFromImage(_image!);
+      final result = await _ocr.extractFromImages(files);
       if (!mounted) return;
       setState(() => _processing = false);
 

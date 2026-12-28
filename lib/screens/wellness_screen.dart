@@ -316,6 +316,10 @@ class _FoodGroup extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (f.image != null) ...[
+                  _Photo(f.image!),
+                  const SizedBox(height: 12),
+                ],
                 Tx(f.name, style: DS.text(size: 16, weight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Tx(
@@ -520,6 +524,10 @@ class _IdeaRow extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (exercise.image != null) ...[
+            _Photo(exercise.image!),
+            const SizedBox(height: 12),
+          ],
           Tx(
             exercise.title,
             style: DS.text(size: 15.5, weight: FontWeight.w800),
@@ -536,6 +544,24 @@ class _IdeaRow extends StatelessWidget {
           ),
         ],
       ),
+    ),
+  );
+}
+
+/// Rounded photo at the top of a food or exercise card.
+class _Photo extends StatelessWidget {
+  const _Photo(this.asset);
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(16),
+    child: Image.asset(
+      asset,
+      height: 150,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
     ),
   );
 }

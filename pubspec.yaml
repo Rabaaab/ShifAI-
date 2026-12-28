@@ -107,6 +107,8 @@ flutter:
   assets:
     - assets/images/shifai_logo.png
     - assets/images/doctors/
+    - assets/images/food/
+    - assets/images/exercise/
     - assets/ml/risk_model.json
 
   # To add assets to your application, add an assets section, like this:
