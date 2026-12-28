@@ -108,6 +108,44 @@ class LabOcrService {
     return parseText(text);
   }
 
+  /// Reads several photos (the pages of one report) and merges them.
+  Future<LabOcrResult> extractFromImages(List<File> images) async {
+    final results = <LabOcrResult>[];
+    for (final image in images) {
+      results.add(await extractFromImage(image));
+    }
+    return merge(results);
+  }
+
+  /// Merges the results of several pages: each value is taken from the first
+  /// page where it was found, together with its own unit.
+  static LabOcrResult merge(List<LabOcrResult> pages) {
+    LabOcrResult? first(bool Function(LabOcrResult r) has) {
+      for (final r in pages) {
+        if (has(r)) return r;
+      }
+      return null;
+    }
+
+    final glucose = first((r) => r.glucoseValue != null);
+    final insulin = first((r) => r.insulinValue != null);
+    final hba1c = first((r) => r.hba1cPercent != null);
+    final tg = first((r) => r.triglyceridesValue != null);
+    final hdl = first((r) => r.hdlValue != null);
+    return LabOcrResult(
+      glucoseValue: glucose?.glucoseValue,
+      glucoseUnit: glucose?.glucoseUnit,
+      insulinValue: insulin?.insulinValue,
+      insulinUnit: insulin?.insulinUnit,
+      hba1cPercent: hba1c?.hba1cPercent,
+      triglyceridesValue: tg?.triglyceridesValue,
+      triglyceridesUnit: tg?.triglyceridesUnit,
+      hdlValue: hdl?.hdlValue,
+      hdlUnit: hdl?.hdlUnit,
+      rawText: pages.map((r) => r.rawText).join('\n'),
+    );
+  }
+
   /// Lab reports are tables: the test name sits on the left and its value in
   /// another column, and the recogniser often returns them as separate lines.
   /// This rebuilds one text line per test name by appending the pieces of text

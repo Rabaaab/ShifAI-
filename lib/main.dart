@@ -106,7 +106,7 @@ class ShifAiApp extends StatelessWidget {
             final settings = context.watch<SettingsProvider>();
             final factor = settings.textScale;
             final media = MediaQuery.of(context);
-            Intl.defaultLocale = settings.language;
+            Intl.defaultLocale = L10n.materialCode(settings.language);
             return LangScope(
               code: settings.language,
               child: MediaQuery(
